@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dossier Estratégico IA — Administración & Finanzas · PYME Retail LATAM</title>
+<style>
+  /* ── RESET & BASE ── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg:        #ffffff;
+    --bg2:       #f7f6f2;
+    --bg3:       #f0efe9;
+    --text:      #1a1a18;
+    --text2:     #5a5a55;
+    --text3:     #8a8a82;
+    --border:    rgba(0,0,0,0.10);
+    --border2:   rgba(0,0,0,0.18);
+    --blue-bg:   #e6f1fb; --blue-t:  #0c447c; --blue-mid: #185fa5;
+    --green-bg:  #eaf3de; --green-t: #27500a; --green-mid:#3b6d11;
+    --amber-bg:  #faeeda; --amber-t: #633806; --amber-mid:#ba7517;
+    --red-bg:    #fcebeb; --red-t:   #791f1f; --red-mid:  #e24b4a;
+    --teal-bg:   #e1f5ee; --teal-t:  #085041; --teal-mid: #0f6e56;
+    --radius:    10px;
+    --radius-sm: 6px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1c1a; --bg2: #252523; --bg3: #2e2e2b;
+      --text: #e8e6de; --text2: #a0a09a; --text3: #6a6a64;
+      --border: rgba(255,255,255,0.10); --border2: rgba(255,255,255,0.18);
+      --blue-bg: #042c53; --blue-t: #b5d4f4; --blue-mid: #85b7eb;
+      --green-bg:#173404; --green-t:#c0dd97; --green-mid:#97c459;
+      --amber-bg:#412402; --amber-t:#fac775; --amber-mid:#ef9f27;
+      --red-bg:  #501313; --red-t:  #f7c1c1; --red-mid: #f09595;
+      --teal-bg: #04342c; --teal-t: #9fe1cb; --teal-mid:#5dcaa5;
+    }
+  }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg3); color: var(--text); min-height: 100vh; }
+
+  /* ── HEADER ── */
+  .site-header {
+    background: var(--bg);
+    border-bottom: 0.5px solid var(--border);
+    padding: 20px 32px 18px;
+    position: sticky; top: 0; z-index: 100;
+  }
+  .header-inner { max-width: 960px; margin: 0 auto; }
+  .header-meta { font-size: 11px; color: var(--text3); letter-spacing: .05em; text-transform: uppercase; margin-bottom: 4px; }
+  .header-title { font-size: 20px; font-weight: 600; color: var(--text); line-height: 1.2; }
+  .header-sub { font-size: 13px; color: var(--text2); margin-top: 4px; }
+
+  /* ── LAYOUT ── */
+  .page { max-width: 960px; margin: 0 auto; padding: 24px 32px 64px; }
+
+  /* ── NAV TABS ── */
+  .nav-tabs {
+    display: flex; gap: 6px; flex-wrap: wrap;
+    background: var(--bg); border: 0.5px solid var(--border);
+    border-radius: var(--radius); padding: 10px;
+    margin-bottom: 24px;
+  }
+  .nav-btn {
+    font-size: 11px; font-weight: 500; padding: 7px 12px;
+    border: 0.5px solid var(--border2); border-radius: var(--radius-sm);
+    background: transparent; color: var(--text2);
+    cursor: pointer; transition: all .15s; white-space: nowrap;
+  }
+  .nav-btn:hover { background: var(--bg2); color: var(--text); }
+  .nav-btn.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+
+  /* ── SECTION SHELL ── */
+  .section { display: none; }
+  .section.active { display: block; }
+  .sec-header { margin-bottom: 20px; }
+  .sec-tag { font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--text3); margin-bottom: 4px; }
+  .sec-title { font-size: 22px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+  .sec-desc { font-size: 13px; color: var(--text2); line-height: 1.65; max-width: 720px; }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--bg); border: 0.5px solid var(--border);
+    border-radius: var(--radius); padding: 16px 18px;
+  }
+  .card-title { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 5px; }
+  .card-body  { font-size: 12px; color: var(--text2); line-height: 1.6; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+
+  /* ── BADGES ── */
+  .badge {
+    display: inline-block; font-size: 10px; font-weight: 600;
+    padding: 2px 9px; border-radius: 20px; white-space: nowrap;
+  }
+  .b-red   { background: var(--red-bg);   color: var(--red-t); }
+  .b-amber { background: var(--amber-bg); color: var(--amber-t); }
+  .b-blue  { background: var(--blue-bg);  color: var(--blue-t); }
+  .b-green { background: var(--green-bg); color: var(--green-t); }
+  .b-teal  { background: var(--teal-bg);  color: var(--teal-t); }
+
+  /* ── ECOSYSTEM LAYERS ── */
+  .layer {
+    border: 0.5px solid var(--border); border-radius: var(--radius);
+    padding: 14px 16px; margin-bottom: 10px;
+    background: var(--bg);
+  }
+  .layer-label { font-size: 10px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; margin-bottom: 10px; }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .pill {
+    font-size: 11px; padding: 4px 11px; border-radius: 20px;
+    border: 0.5px solid var(--border2); color: var(--text2); background: var(--bg2);
+  }
+  .pill.p-blue  { background: var(--blue-bg);  color: var(--blue-t);  border: none; }
+  .pill.p-green { background: var(--green-bg); color: var(--green-t); border: none; }
+  .pill.p-amber { background: var(--amber-bg); color: var(--amber-t); border: none; }
+  .pill.p-teal  { background: var(--teal-bg);  color: var(--teal-t);  border: none; }
+  .layer-note { font-size: 12px; color: var(--text2); line-height: 1.55; }
+
+  /* ── TREND CARDS ── */
+  .trend-card { background: var(--bg); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 16px 18px; margin-bottom: 12px; }
+  .trend-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .trend-title { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+  .impact-dots { display: flex; gap: 4px; margin-bottom: 8px; }
+  .dot-fill   { width: 9px; height: 9px; border-radius: 50%; }
+  .dot-empty  { width: 9px; height: 9px; border-radius: 50%; background: var(--bg3); border: 0.5px solid var(--border2); }
+  .inhibidor { margin-top: 10px; padding: 9px 12px; background: var(--bg2); border-radius: var(--radius-sm); font-size: 11px; color: var(--text2); line-height: 1.5; }
+  .inhibidor strong { color: var(--text); }
+
+  /* ── VALUE CHAIN ACCORDION ── */
+  .vc-area { background: var(--bg); border: 0.5px solid var(--border); border-radius: var(--radius); margin-bottom: 8px; overflow: hidden; }
+  .vc-head { display: flex; align-items: center; gap: 10px; padding: 12px 16px; cursor: pointer; user-select: none; transition: background .1s; }
+  .vc-head:hover { background: var(--bg2); }
+  .vc-head-title { font-size: 13px; font-weight: 600; color: var(--text); flex: 1; }
+  .vc-arrow { font-size: 11px; color: var(--text3); transition: transform .2s; }
+  .vc-arrow.open { transform: rotate(180deg); }
+  .vc-body { padding: 0 16px; max-height: 0; overflow: hidden; transition: max-height .3s ease, padding .3s ease; }
+  .vc-body.open { max-height: 400px; padding: 0 16px 14px; }
+  .vc-desc { font-size: 12px; color: var(--text2); line-height: 1.6; margin-bottom: 10px; }
+  .vc-ia-note { padding: 9px 12px; background: var(--blue-bg); border-radius: var(--radius-sm); font-size: 11px; color: var(--blue-t); margin-top: 10px; line-height: 1.5; }
+  .vc-ia-note strong { color: var(--blue-t); }
+
+  /* ── OPPORTUNITY TABLE ── */
+  .table-wrap { overflow-x: auto; border-radius: var(--radius); border: 0.5px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; background: var(--bg); }
+  thead th { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--text3); padding: 10px 12px; border-bottom: 0.5px solid var(--border2); text-align: left; background: var(--bg2); }
+  tbody td { padding: 10px 12px; border-bottom: 0.5px solid var(--border); color: var(--text2); vertical-align: top; line-height: 1.45; }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover td { background: var(--bg2); }
+  .proc-name { font-weight: 600; color: var(--text); }
+
+  /* ── MATRIX ── */
+  .matrix-row {
+    display: flex; align-items: center; gap: 14px;
+    padding: 11px 0; border-bottom: 0.5px solid var(--border);
+  }
+  .matrix-row:last-child { border-bottom: none; }
+  .matrix-name { font-size: 12px; font-weight: 600; color: var(--text); width: 200px; flex-shrink: 0; }
+  .bar-group { flex: 1; display: flex; flex-direction: column; gap: 5px; }
+  .bar-row { display: flex; align-items: center; gap: 8px; }
+  .bar-lbl { font-size: 10px; color: var(--text3); width: 92px; flex-shrink: 0; }
+  .bar-track { flex: 1; height: 5px; background: var(--bg3); border-radius: 3px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 3px; }
+  .score-num { font-size: 14px; font-weight: 700; color: var(--text); min-width: 28px; text-align: right; }
+  .matrix-wrap { background: var(--bg); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 4px 16px; }
+  .legend-row { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 12px; font-size: 11px; color: var(--text3); }
+  .legend-item { display: flex; align-items: center; gap: 5px; }
+  .legend-dot { width: 9px; height: 9px; border-radius: 2px; }
+
+  /* ── MATURITY ── */
+  .maturity-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .mat-card { background: var(--bg); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 14px 16px; }
+  .mat-title { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 3px; display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .mat-level { font-size: 10px; color: var(--text3); margin-bottom: 8px; }
+  .mat-bar { height: 7px; background: var(--bg3); border-radius: 4px; overflow: hidden; margin-bottom: 8px; }
+  .mat-fill { height: 100%; border-radius: 4px; }
+  .mat-note { font-size: 11px; color: var(--text2); line-height: 1.55; }
+  .mat-global { background: var(--bg2); }
+  .mat-score { font-size: 36px; font-weight: 700; color: var(--text); line-height: 1; margin: 6px 0 4px; }
+  .mat-score span { font-size: 14px; font-weight: 400; color: var(--text3); }
+
+  /* ── ROADMAP PHASES ── */
+  .phase { border-radius: var(--radius); padding: 18px 20px; margin-bottom: 14px; border: 0.5px solid var(--border); background: var(--bg); }
+  .phase-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .phase-dot { width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0; }
+  .phase-title { font-size: 15px; font-weight: 600; color: var(--text); flex: 1; }
+  .phase-time { font-size: 11px; color: var(--text3); }
+  .phase-desc { font-size: 12px; color: var(--text2); line-height: 1.6; margin-bottom: 14px; }
+  .initiatives { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .init { background: var(--bg2); border-radius: var(--radius-sm); padding: 10px 13px; }
+  .init-title { font-size: 12px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+  .init-meta { font-size: 11px; color: var(--text3); line-height: 1.4; }
+  .kpi-box { margin-top: 12px; padding: 9px 12px; border-radius: var(--radius-sm); font-size: 11px; line-height: 1.5; }
+  .kpi-red   { background: var(--red-bg);   color: var(--red-t); }
+  .kpi-amber { background: var(--amber-bg); color: var(--amber-t); }
+  .kpi-green { background: var(--green-bg); color: var(--green-t); }
+
+  /* ── BARRIERS ── */
+  .barrier { background: var(--bg); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 16px 18px; margin-bottom: 10px; }
+  .barrier-hd { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .barrier-icon { width: 30px; height: 30px; border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0; }
+  .barrier-title { font-size: 14px; font-weight: 600; color: var(--text); flex: 1; }
+  .barrier-body { font-size: 12px; color: var(--text2); line-height: 1.6; }
+  .mitigant { margin-top: 10px; padding: 9px 12px; background: var(--green-bg); border-radius: var(--radius-sm); font-size: 11px; color: var(--green-t); line-height: 1.55; }
+  .mitigant strong { color: var(--green-t); }
+
+  /* ── FOOTER ── */
+  .site-footer { text-align: center; padding: 32px 16px; font-size: 11px; color: var(--text3); border-top: 0.5px solid var(--border); margin-top: 16px; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 640px) {
+    .page { padding: 16px 16px 48px; }
+    .grid-2, .maturity-grid, .initiatives { grid-template-columns: 1fr; }
+    .matrix-name { width: 130px; font-size: 11px; }
+    .site-header { padding: 14px 16px 12px; }
+    .header-title { font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-meta">Dossier Estratégico · Ejercicio práctico Módulo 1 · Master IA Aplicada</div>
+    <div class="header-title">Roadmap de Implementación de IA — Administración &amp; Finanzas</div>
+    <div class="header-sub">PYME Retail · +$15M facturación · 20+ tiendas · LATAM · 2025–2026</div>
+  </div>
+</header>
+
+<main class="page">
+
+  <!-- NAV -->
+  <nav class="nav-tabs" aria-label="Secciones del dossier">
+    <button class="nav-btn active" onclick="show(0)">① Ecosistema IA</button>
+    <button class="nav-btn" onclick="show(1)">② Tendencias</button>
+    <button class="nav-btn" onclick="show(2)">③ Cadena de valor</button>
+    <button class="nav-btn" onclick="show(3)">④ Mapa oportunidad</button>
+    <button class="nav-btn" onclick="show(4)">⑤ Priorización</button>
+    <button class="nav-btn" onclick="show(5)">⑥ Madurez</button>
+    <button class="nav-btn" onclick="show(6)">⑦ Roadmap 12m</button>
+    <button class="nav-btn" onclick="show(7)">⑧ Barreras</button>
+  </nav>
+
+  <!-- ══════════════════════════════════════════
+       S1 — ECOSISTEMA IA
+  ══════════════════════════════════════════ -->
+  <section class="section active" id="s0" aria-label="Ecosistema IA">
+    <div class="sec-header">
+      <div class="sec-tag">Sección 1</div>
+      <div class="sec-title">Mapa del ecosistema IA</div>
+      <div class="sec-desc">Arquitectura por capas de herramientas y soluciones escalables aplicables al área A&amp;F de una PYME retail latinoamericana. Lectura de abajo hacia arriba: desde los modelos base hasta los servicios verticales específicos.</div>
+    </div>
+
+    <div class="layer" style="border-color: var(--blue-mid);">
+      <div class="layer-label" style="color:var(--blue-mid);">Capa 1 — Modelos fundacionales (LLMs)</div>
+      <div class="pill-row">
+        <span class="pill p-blue">GPT-4o (OpenAI)</span>
+        <span class="pill p-blue">Claude 3.5 / 4 (Anthropic)</span>
+        <span class="pill p-blue">Gemini 1.5 Pro (Google)</span>
+        <span class="pill p-blue">Llama 3.1 (Meta · open source)</span>
+        <span class="pill p-blue">Mistral Large</span>
+      </div>
+      <div class="layer-note">Base de razonamiento, generación de texto y análisis documental. Accesibles vía API desde $0.01 / 1k tokens. Son el motor de todas las capas superiores.</div>
+    </div>
+
+    <div class="layer" style="border-color: var(--green-mid);">
+      <div class="layer-label" style="color:var(--green-mid);">Capa 2 — Hyperscalers y plataformas cloud</div>
+      <div class="pill-row">
+        <span class="pill p-green">Microsoft Azure AI + Copilot 365</span>
+        <span class="pill p-green">Google Cloud Vertex AI</span>
+        <span class="pill p-green">AWS Bedrock</span>
+      </div>
+      <div class="layer-note">Infraestructura escalable con conectores nativos hacia SAP B1 (Azure), seguridad enterprise y cumplimiento SOC2. Relevante para integración directa con el ERP existente.</div>
+    </div>
+
+    <div class="layer" style="border-color: var(--amber-mid);">
+      <div class="layer-label" style="color:var(--amber-mid);">Capa 3 — Herramientas empresariales no-code / low-code</div>
+      <div class="pill-row">
+        <span class="pill p-amber">Power BI + Copilot</span>
+        <span class="pill p-amber">n8n / Make (automatización)</span>
+        <span class="pill p-amber">Microsoft Copilot Studio</span>
+        <span class="pill p-amber">Notion AI</span>
+        <span class="pill p-amber">Monday AI</span>
+        <span class="pill p-amber">ChatGPT for Teams</span>
+      </div>
+      <div class="layer-note">Soluciones que no requieren equipo de ingeniería. Punto de entrada idóneo para el perfil del equipo A&amp;F (baja formación técnica, alta carga operativa).</div>
+    </div>
+
+    <div class="layer" style="border-color: var(--teal-mid);">
+      <div class="layer-label" style="color:var(--teal-mid);">Capa 4 — Automatización de procesos y agentes IA</div>
+      <div class="pill-row">
+        <span class="pill p-teal">n8n + LLM (agentes A&amp;F)</span>
+        <span class="pill p-teal">UiPath / Power Automate</span>
+        <span class="pill p-teal">LangChain (RAG sobre docs)</span>
+        <span class="pill p-teal">Agentes SAP B1 vía API</span>
+      </div>
+      <div class="layer-note">Agentes autónomos que orquestan tareas entre ERP, bancos, hojas de cálculo y comunicaciones internas. Objetivo de horizontes H2 y H3 del roadmap.</div>
+    </div>
+
+    <div class="layer">
+      <div class="layer-label" style="color:var(--text3);">Capa 5 — Servicios automáticos verticales A&amp;F</div>
+      <div class="pill-row">
+        <span class="pill">Conciliación bancaria IA (Xenett · Braid)</span>
+        <span class="pill">Forecasting financiero (Anaplan AI)</span>
+        <span class="pill">OCR facturas (Mindee · ABBYY)</span>
+        <span class="pill">Contratos IA (Ironclad · Lexion)</span>
+        <span class="pill">FP&amp;A IA (Pigment · Mosaic)</span>
+      </div>
+      <div class="layer-note">SaaS verticales con ROI inmediato. Varios integran directamente con SAP B1 o vía REST API. Costo estimado: $200–$1.500/mes según módulo.</div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       S2 — TENDENCIAS
+  ══════════════════════════════════════════ -->
+  <section class="section" id="s1" aria-label="Tendencias tecnológicas">
+    <div class="sec-header">
+      <div class="sec-tag">Sección 2</div>
+      <div class="sec-title">Tendencias tecnológicas relevantes</div>
+      <div class="sec-desc">Las tres tendencias con mayor impacto esperado en los próximos 24 meses para A&amp;F en PYME retail LATAM. Cada tendencia incluye el inhibidor específico identificado para esta empresa.</div>
+    </div>
+
+    <div class="trend-card">
+      <div class="trend-meta">
+        <span class="badge b-red">Impacto alto · 6–12 meses</span>
+        <span style="font-size:11px;color:var(--text3);">Tendencia 1</span>
+      </div>
+      <div class="trend-title">IA generativa embebida en ERP y herramientas existentes</div>
+      <div class="impact-dots">
+        <div class="dot-fill" style="background:var(--red-mid);"></div>
+        <div class="dot-fill" style="background:var(--red-mid);"></div>
+        <div class="dot-fill" style="background:var(--red-mid);"></div>
+        <div class="dot-fill" style="background:var(--red-mid);"></div>
+        <div class="dot-fill" style="background:var(--red-mid);"></div>
+      </div>
+      <div class="card-body">SAP Business One ya integra Copilot (Azure OpenAI) para consultas en lenguaje natural, cierres automatizados y detección de anomalías. La empresa ya tiene el ERP — solo requiere activar la capa IA. Costo incremental bajo, impacto inmediato en reportería y conciliación. No exige formación técnica profunda del equipo A&amp;F.</div>
+      <div class="inhibidor"><strong>Inhibidor identificado:</strong> El 40% de uso actual del ERP indica que antes de activar IA debe cerrarse la brecha de adopción básica. La IA sobre datos incompletos o inconsistentes amplifica errores, no los corrige.</div>
+    </div>
+
+    <div class="trend-card">
+      <div class="trend-meta">
+        <span class="badge b-amber">Impacto alto · 12–18 meses</span>
+        <span style="font-size:11px;color:var(--text3);">Tendencia 2</span>
+      </div>
+      <div class="trend-title">Automatización de procesos financieros con agentes IA (Agentic Finance)</div>
+      <div class="impact-dots">
+        <div class="dot-fill" style="background:var(--amber-mid);"></div>
+        <div class="dot-fill" style="background:var(--amber-mid);"></div>
+        <div class="dot-fill" style="background:var(--amber-mid);"></div>
+        <div class="dot-fill" style="background:var(--amber-mid);"></div>
+        <div class="dot-empty"></div>
+      </div>
+      <div class="card-body">Agentes autónomos que ejecutan conciliaciones, generan flujos de caja diarios, clasifican gastos y escalan alertas sin intervención humana. Plataformas como n8n permiten construir estos flujos sin código. Para esta empresa: automatizar el ciclo completo de conciliación bancaria reduciría de 3–5 días/mes a minutos.</div>
+      <div class="inhibidor"><strong>Inhibidor identificado:</strong> La ausencia de procesos formales y política documentada (80% sin documentar) impide la automatización. Un agente no puede ejecutar procesos que no existen en forma estructurada. La documentación es el prerrequisito obligatorio.</div>
+    </div>
+
+    <div class="trend-card">
+      <div class="trend-meta">
+        <span class="badge b-blue">Impacto medio · 18–24 meses</span>
+        <span style="font-size:11px;color:var(--text3);">Tendencia 3</span>
+      </div>
+      <div class="trend-title">De BI ilustrativo a BI predictivo: analítica financiera con IA</div>
+      <div class="impact-dots">
+        <div class="dot-fill" style="background:var(--blue-mid);"></div>
+        <div class="dot-fill" style="background:var(--blue-mid);"></div>
+        <div class="dot-fill" style="background:var(--blue-mid);"></div>
+        <div class="dot-empty"></div>
+        <div class="dot-empty"></div>
+      </div>
+      <div class="card-body">El salto de dashboards estáticos de resultados a modelos que correlacionan variables: costo de área vs. ventas del canal, rotación de inventario vs. EBITDA, días de pago vs. flujo de caja. Power BI + Copilot sobre datos SAP B1 permite hacer esto sin data scientists. El canal mayorista (20% facturación) y las 20+ tiendas son candidatos para scoring de rentabilidad por punto de venta.</div>
+      <div class="inhibidor"><strong>Inhibidor identificado:</strong> Los BI actuales son ilustrativos (solo muestran resultados). Construir analítica predictiva requiere garantizar primero calidad y consistencia del dato en SAP B1, que actualmente se usa al 40% de su capacidad.</div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       S3 — CADENA DE VALOR
+  ══════════════════════════════════════════ -->
+  <section class="section" id="s2" aria-label="Cadena de valor">
+    <div class="sec-header">
+      <div class="sec-tag">Sección 3</div>
+      <div class="sec-title">Cadena de valor — Back office A&amp;F</div>
+      <div class="sec-desc">Procesos del área de Administración y Finanzas mapeados por nivel de dolor actual y potencial de automatización con IA. Clic en cada área para expandir el detalle.</div>
+    </div>
+
+    <div class="vc-area">
+      <div class="vc-head" onclick="toggleVC(this)">
+        <span>💰</span>
+        <span class="vc-head-title">Finanzas y planificación financiera (FP&amp;A)</span>
+        <span class="badge b-red">Dolor crítico</span>
+        <span class="vc-arrow">▾</span>
+      </div>
+      <div class="vc-body">
+        <div class="vc-desc">Elaboración de EEFFs en Excel extraídos manualmente del SAP B1, sin integraciones reales a BI en tiempo real. Análisis superficial, sin correlación de variables ni alertas predictivas. El equipo dedica más tiempo a consolidar datos que a analizarlos.</div>
+        <div class="pill-row">
+          <span class="pill">Reporte EEFFs mensual</span><span class="pill">Presupuesto anual</span>
+          <span class="pill">Forecast rolling 3m</span><span class="pill">Análisis de varianza</span>
+          <span class="pill">Consolidación multitienda</span><span class="pill">KPIs financieros</span>
+        </div>
+        <div class="vc-ia-note"><strong>IA aplicable:</strong> Automatización de reportes SAP → Power BI con Copilot. Agente de FP&amp;A para forecast automático. ROI estimado: −70% tiempo de reportería mensual.</div>
+      </div>
+    </div>
+
+    <div class="vc-area">
+      <div class="vc-head" onclick="toggleVC(this)">
+        <span>🏦</span>
+        <span class="vc-head-title">Tesorería y gestión de liquidez</span>
+        <span class="badge b-red">Dolor crítico</span>
+        <span class="vc-arrow">▾</span>
+      </div>
+      <div class="vc-body">
+        <div class="vc-desc">Conciliación bancaria manual (3–5 días/mes), identificación de ingresos sin automatizar, planificación de pagos en hojas Excel, flujo de caja elaborado ad-hoc. Múltiples cuentas bancarias para 20+ tiendas y canal mayorista agravan la complejidad operativa.</div>
+        <div class="pill-row">
+          <span class="pill">Conciliación bancaria</span><span class="pill">Cash flow diario</span>
+          <span class="pill">Planificación de pagos</span><span class="pill">Identificación de ingresos</span>
+          <span class="pill">Gestión multi-banco</span><span class="pill">Posición de caja</span>
+        </div>
+        <div class="vc-ia-note"><strong>IA aplicable:</strong> RPA + IA para conciliación automática (Xenett / Braid). Agente de cash flow con alertas proactivas. ROI estimado: −85% tiempo conciliación · visibilidad diaria de caja.</div>
+      </div>
+    </div>
+
+    <div class="vc-area">
+      <div class="vc-head" onclick="toggleVC(this)">
+        <span>📊</span>
+        <span class="vc-head-title">Contabilidad y control</span>
+        <span class="badge b-amber">Dolor alto</span>
+        <span class="vc-arrow">▾</span>
+      </div>
+      <div class="vc-body">
+        <div class="vc-desc">Registro manual con alta carga de data entry. Activos fijos e inventarios sin controles automatizados. Cuentas por cobrar y pagar gestionadas reactivamente. Cierre mensual demorado por dependencia de consolidaciones manuales.</div>
+        <div class="pill-row">
+          <span class="pill">Registro contable</span><span class="pill">Activos fijos</span>
+          <span class="pill">Control inventarios</span><span class="pill">CxC / CxP</span>
+          <span class="pill">Cierre mensual</span><span class="pill">Impuestos</span>
+        </div>
+        <div class="vc-ia-note"><strong>IA aplicable:</strong> OCR + IA para clasificación automática de facturas. Agente de CxC para seguimiento proactivo. Alertas automáticas de vencimientos.</div>
+      </div>
+    </div>
+
+    <div class="vc-area">
+      <div class="vc-head" onclick="toggleVC(this)">
+        <span>🛒</span>
+        <span class="vc-head-title">Compras y abastecimiento</span>
+        <span class="badge b-amber">Dolor alto</span>
+        <span class="vc-arrow">▾</span>
+      </div>
+      <div class="vc-body">
+        <div class="vc-desc">Compras de marca única con producción en Oriente implica ciclos largos y complejidad en planning. Gestión de órdenes de compra manual, seguimiento de entregas reactivo, control de gastos sin alertas de desviación presupuestaria.</div>
+        <div class="pill-row">
+          <span class="pill">Órdenes de compra</span><span class="pill">Seguimiento entregas</span>
+          <span class="pill">Control de gastos</span><span class="pill">Evaluación proveedores</span>
+          <span class="pill">Planning importaciones</span>
+        </div>
+        <div class="vc-ia-note"><strong>IA aplicable:</strong> Agente de control presupuestario con alertas en tiempo real. IA predictiva para planning de compras basada en POS + historial de ventas.</div>
+      </div>
+    </div>
+
+    <div class="vc-area">
+      <div class="vc-head" onclick="toggleVC(this)">
+        <span>📋</span>
+        <span class="vc-head-title">Administración, contratos y servicios generales</span>
+        <span class="badge b-blue">Dolor moderado</span>
+        <span class="vc-arrow">▾</span>
+      </div>
+      <div class="vc-body">
+        <div class="vc-desc">Gestión de contratos sin sistema centralizado, generación de documentos manual, atención de requerimientos de otras áreas por excepción (sin SLA ni procesos formales). Servicios generales reactivos sin métricas de desempeño.</div>
+        <div class="pill-row">
+          <span class="pill">Gestión de contratos</span><span class="pill">Documentación interna</span>
+          <span class="pill">Atención requerimientos</span><span class="pill">Gestión de servicios</span>
+          <span class="pill">Archivo digital</span>
+        </div>
+        <div class="vc-ia-note"><strong>IA aplicable:</strong> Copiloto para gestión documental y contratos (LLM + RAG). Chatbot interno para atención de requerimientos con SLA automatizados.</div>
+      </div>
+    </div>
+
+    <div class="vc-area">
+      <div class="vc-head" onclick="toggleVC(this)">
+        <span>⚖️</span>
+        <span class="vc-head-title">Área legal interna</span>
+        <span class="badge b-blue">Dolor moderado</span>
+        <span class="vc-arrow">▾</span>
+      </div>
+      <div class="vc-body">
+        <div class="vc-desc">Revisión de contratos, cumplimiento regulatorio y gestión de litigios manejados con soporte externo o de forma reactiva. Sin base de conocimiento centralizada ni alertas de vencimiento legal.</div>
+        <div class="pill-row">
+          <span class="pill">Revisión de contratos</span><span class="pill">Compliance regulatorio</span>
+          <span class="pill">Gestión documental legal</span><span class="pill">Litigios</span>
+        </div>
+        <div class="vc-ia-note"><strong>IA aplicable:</strong> LLM + RAG sobre base documental legal interna. Revisión asistida de contratos. Alertas automáticas de vencimientos y obligaciones regulatorias.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       S4 — MAPA DE OPORTUNIDAD
+  ══════════════════════════════════════════ -->
+  <section class="section" id="s3" aria-label="Mapa de oportunidad">
+    <div class="sec-header">
+      <div class="sec-tag">Sección 4</div>
+      <div class="sec-title">Mapa de la oportunidad</div>
+      <div class="sec-desc">Procesos identificados con dolor real, tipo de IA aplicable y beneficio esperado cuantificado. Ordenados por urgencia estratégica.</div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Proceso</th>
+            <th>Situación actual</th>
+            <th>Tipo de IA</th>
+            <th>Beneficio esperado</th>
+            <th>Fase</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="proc-name">Conciliación bancaria</span></td><td>Manual, 3–5 días/mes, alta tasa de error</td><td>RPA + IA (Xenett / Power Automate)</td><td>−85% tiempo · cierre mismo día · cero errores de transcripción</td><td><span class="badge b-red">Quick win</span></td></tr>
+          <tr><td><span class="proc-name">OCR clasificación facturas</span></td><td>Data entry manual · alta carga · baja escalabilidad</td><td>OCR + IA clasificadora (Mindee)</td><td>−90% data entry · clasificación &gt;95% precisión automática</td><td><span class="badge b-red">Quick win</span></td></tr>
+          <tr><td><span class="proc-name">Reportería EEFFs automática</span></td><td>Excel manual extraído de SAP sin integración BI</td><td>IA generativa + Power BI Copilot</td><td>Reportes en tiempo real · narrativa automática · −70% carga mensual</td><td><span class="badge b-red">Quick win</span></td></tr>
+          <tr><td><span class="proc-name">Dashboard financiero RT</span></td><td>BI ilustrativo sin datos en tiempo real</td><td>SAP API + Power BI Copilot</td><td>Visibilidad diaria de KPIs · base para decisiones data-driven</td><td><span class="badge b-red">Quick win</span></td></tr>
+          <tr><td><span class="proc-name">Documentación de procesos</span></td><td>Solo 20% de procesos documentados</td><td>IA generativa (copiloto de documentación)</td><td>Cobertura 80%+ en 3 meses · base para toda automatización posterior</td><td><span class="badge b-red">Quick win</span></td></tr>
+          <tr><td><span class="proc-name">Agente cash flow / caja</span></td><td>Planificado en Excel ad-hoc sin visibilidad diaria</td><td>Agente IA (n8n + LLM + SAP API)</td><td>Posición de caja diaria automática · alertas proactivas de liquidez</td><td><span class="badge b-amber">Fase 2</span></td></tr>
+          <tr><td><span class="proc-name">Control presupuestario</span></td><td>Sin alertas · detección reactiva de desvíos</td><td>IA predictiva + alertas automáticas</td><td>Cultura budget-oriented · alertas en tiempo real · desvíos &lt;2%</td><td><span class="badge b-amber">Fase 2</span></td></tr>
+          <tr><td><span class="proc-name">Agente CxC / CxP proactivo</span></td><td>Seguimiento reactivo · cobranza tardía</td><td>Agente IA de seguimiento</td><td>Reducción DSO −30% · captura descuentos PP · mejor flujo de caja</td><td><span class="badge b-amber">Fase 2</span></td></tr>
+          <tr><td><span class="proc-name">Repositorio inteligente contratos</span></td><td>Sin repositorio centralizado · vencimientos no monitoreados</td><td>LLM + RAG sobre documentos</td><td>Repositorio único · alertas vencimiento · revisión asistida −60% tiempo</td><td><span class="badge b-amber">Fase 2</span></td></tr>
+          <tr><td><span class="proc-name">FP&amp;A predictiva (ML)</span></td><td>BI ilustrativo sin correlación de variables</td><td>IA predictiva + LLM analítico</td><td>Forecast mensual &gt;85% precisión · decisiones basadas en datos</td><td><span class="badge b-blue">Fase 3</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       S5 — PRIORIZACIÓN
+  ══════════════════════════════════════════ -->
+  <section class="section" id="s4" aria-label="Matriz de priorización">
+    <div class="sec-header">
+      <div class="sec-tag">Sección 5</div>
+      <div class="sec-title">Matriz de priorización</div>
+      <div class="sec-desc">Score compuesto (1–5 por criterio) basado en metodología RICE adaptada: Impacto potencial, Viabilidad técnica, Calidad y disponibilidad de datos, Velocidad de captura de valor. Ordenado de mayor a menor score.</div>
+    </div>
+    <div class="matrix-wrap">
+      <div id="matrix-list"></div>
+    </div>
+    <div class="legend-row">
+      <div class="legend-item"><div class="legend-dot" style="background:#e24b4a;"></div>Impacto</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#185fa5;"></div>Viabilidad</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#639922;"></div>Calidad datos</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#ba7517;"></div>Velocidad de valor</div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       S6 — MADUREZ
+  ══════════════════════════════════════════ -->
+  <section class="section" id="s5" aria-label="Diagnóstico de madurez">
+    <div class="sec-header">
+      <div class="sec-tag">Sección 6</div>
+      <div class="sec-title">Diagnóstico de madurez IA</div>
+      <div class="sec-desc">Evaluación en 5 dimensiones críticas en escala 1–5 (Inicial → Líder). Score global de la empresa: <strong>1.8 / 5</strong> — Nivel exploratorio tardío.</div>
+    </div>
+    <div class="maturity-grid">
+      <div class="mat-card">
+        <div class="mat-title">Estrategia y liderazgo <span class="badge b-amber">2 / 5</span></div>
+        <div class="mat-level">Nivel: Consciente</div>
+        <div class="mat-bar"><div class="mat-fill" style="width:40%;background:var(--amber-mid);"></div></div>
+        <div class="mat-note">CEO con visión de automatización y expansión. CFO orientado a budget y eficiencia. Sin embargo, A&amp;F es prioridad 3 estructuralmente. La visión existe en el C-level pero no se traduce en recursos asignados ni roadmap formal de IA.</div>
+      </div>
+      <div class="mat-card">
+        <div class="mat-title">Datos e información <span class="badge b-red">1.5 / 5</span></div>
+        <div class="mat-level">Nivel: Inicial</div>
+        <div class="mat-bar"><div class="mat-fill" style="width:30%;background:var(--red-mid);"></div></div>
+        <div class="mat-note">SAP B1 al 40% de capacidad. Procesos en Excel sin integración real. BI ilustrativo sin analítica predictiva. Solo 20% de procesos documentados. Los datos existen pero son inconsistentes, dispersos y de calidad insuficiente para agentes de IA.</div>
+      </div>
+      <div class="mat-card">
+        <div class="mat-title">Talento y cultura <span class="badge b-red">1.5 / 5</span></div>
+        <div class="mat-level">Nivel: Inicial</div>
+        <div class="mat-bar"><div class="mat-fill" style="width:30%;background:var(--red-mid);"></div></div>
+        <div class="mat-note">Equipo administrativo con baja formación técnica y alta carga operativa manual. Cultura orientada a ventas. Resistencia activa de áreas que perciben la IA como amenaza laboral. Sin perfiles de analítica o automatización en el equipo A&amp;F.</div>
+      </div>
+      <div class="mat-card">
+        <div class="mat-title">Tecnología e infraestructura <span class="badge b-amber">2.5 / 5</span></div>
+        <div class="mat-level">Nivel: Consciente–Operativo</div>
+        <div class="mat-bar"><div class="mat-fill" style="width:50%;background:var(--amber-mid);"></div></div>
+        <div class="mat-note">Stack tecnológico sólido: SAP B1, POS, CRM, e-commerce, cloud. El hardware no es el limitante — es el nivel de uso (40%) y la falta de integraciones entre sistemas. Las APIs existen; falta la capa de integración y automatización.</div>
+      </div>
+      <div class="mat-card">
+        <div class="mat-title">Procesos y gobernanza <span class="badge b-red">1 / 5</span></div>
+        <div class="mat-level">Nivel: Inicial crítico</div>
+        <div class="mat-bar"><div class="mat-fill" style="width:20%;background:var(--red-mid);"></div></div>
+        <div class="mat-note">Solo 20% de procesos documentados. Gestión por excepción e incidentes. Sin SLAs internos, sin políticas formales, sin métricas de desempeño A&amp;F. Este es el bloqueante más crítico: la IA no puede automatizar lo que no está definido.</div>
+      </div>
+      <div class="mat-card mat-global">
+        <div class="mat-title">Score global ponderado</div>
+        <div class="mat-score">1.8<span> / 5</span></div>
+        <div class="mat-bar"><div class="mat-fill" style="width:36%;background:var(--red-mid);"></div></div>
+        <div class="mat-note" style="margin-top:8px;"><strong style="color:var(--text);">Nivel exploratorio tardío.</strong> La empresa tiene la tecnología pero le falta la base: datos estructurados, procesos documentados y talento habilitado. El camino correcto no es saltar a IA avanzada — es construir los cimientos mientras se capturan quick wins de alto impacto visible.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       S7 — ROADMAP 12M
+  ══════════════════════════════════════════ -->
+  <section class="section" id="s6" aria-label="Roadmap de adopción 12 meses">
+    <div class="sec-header">
+      <div class="sec-tag">Sección 7</div>
+      <div class="sec-title">Roadmap de adopción — 12 meses</div>
+      <div class="sec-desc">Tres horizontes progresivos. Cada fase construye sobre la anterior: los quick wins producen datos y confianza que habilitan la consolidación, y la consolidación habilita la transformación sistémica.</div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-header">
+        <div class="phase-dot" style="background:var(--red-mid);"></div>
+        <div class="phase-title">Fase 1 — Quick wins inmediatos</div>
+        <div class="phase-time">0 – 90 días</div>
+      </div>
+      <div class="phase-desc">Objetivo: demostrar valor rápido, construir momentum organizacional y corregir las bases. Cada iniciativa debe tener KPI visible antes del día 90. <strong>Prerrequisito obligatorio:</strong> documentar 50% de procesos críticos A&amp;F como condición de arranque.</div>
+      <div class="initiatives">
+        <div class="init"><div class="init-title">Documentación de procesos con IA</div><div class="init-meta">Copiloto de documentación · 30 días · 2 personas · costo $0 extra</div></div>
+        <div class="init"><div class="init-title">Activar SAP B1 + Azure OpenAI Copilot</div><div class="init-meta">Licencia incremental SAP · 15 días setup · reportes automáticos</div></div>
+        <div class="init"><div class="init-title">Automatización conciliación bancaria</div><div class="init-meta">Power Automate + Xenett · 45 días · ahorro 3–5 días/mes</div></div>
+        <div class="init"><div class="init-title">Dashboard financiero en tiempo real</div><div class="init-meta">SAP → Power BI Copilot · 30 días · visibilidad diaria KPIs</div></div>
+        <div class="init"><div class="init-title">OCR + clasificación automática facturas</div><div class="init-meta">Mindee / Azure Document AI · 30 días · −90% data entry</div></div>
+        <div class="init"><div class="init-title">Formación básica IA para equipo A&amp;F</div><div class="init-meta">4 sesiones 2h · ChatGPT + Copilot · 100% del equipo</div></div>
+      </div>
+      <div class="kpi-box kpi-red"><strong>KPI clave fase 1:</strong> 50% procesos documentados · conciliación en &lt;1 día · dashboard financiero diario activo · 100% equipo con uso básico de Copilot.</div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-header">
+        <div class="phase-dot" style="background:var(--amber-mid);"></div>
+        <div class="phase-title">Fase 2 — Consolidación y escalado</div>
+        <div class="phase-time">0 – 180 días</div>
+      </div>
+      <div class="phase-desc">Objetivo: escalar las victorias tempranas a procesos más complejos e integrar datos entre sistemas. Las iniciativas de esta fase dependen de que los datos de SAP B1 estén limpios y consistentes tras la Fase 1.</div>
+      <div class="initiatives">
+        <div class="init"><div class="init-title">Agente de cash flow y posición de caja</div><div class="init-meta">n8n + LLM + SAP API · alertas proactivas de liquidez diaria</div></div>
+        <div class="init"><div class="init-title">Control presupuestario automatizado</div><div class="init-meta">Alertas de desvíos en tiempo real · cultura budget-oriented</div></div>
+        <div class="init"><div class="init-title">Agente de gestión CxC / CxP proactivo</div><div class="init-meta">Seguimiento automático · cobranza temprana · descuentos PP</div></div>
+        <div class="init"><div class="init-title">Repositorio inteligente de contratos</div><div class="init-meta">LLM + RAG · alertas vencimientos · búsqueda semántica</div></div>
+        <div class="init"><div class="init-title">Integración POS + SAP + BI para retail</div><div class="init-meta">Score de rentabilidad por tienda · análisis canal mayorista</div></div>
+        <div class="init"><div class="init-title">Chatbot interno de atención A&amp;F</div><div class="init-meta">Atención requerimientos con SLA · libera equipo de tareas repetitivas</div></div>
+      </div>
+      <div class="kpi-box kpi-amber"><strong>KPI clave fase 2:</strong> Posición de caja en tiempo real · DSO reducido −30% · 80% procesos documentados · desvíos presupuestarios detectados en &lt;48h · rentabilidad por tienda visible.</div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-header">
+        <div class="phase-dot" style="background:var(--teal-mid);"></div>
+        <div class="phase-title">Fase 3 — Transformación sistémica</div>
+        <div class="phase-time">0 – 360 días</div>
+      </div>
+      <div class="phase-desc">Objetivo: pasar del uso de IA como herramienta al modelo operativo IA-first. El área A&amp;F se convierte en un centro de inteligencia financiera que sirve proactivamente a toda la organización y apoya la expansión estratégica.</div>
+      <div class="initiatives">
+        <div class="init"><div class="init-title">FP&amp;A predictiva con modelos ML</div><div class="init-meta">Forecast de ventas y cash flow con &gt;85% precisión · horizonte 3–6 meses</div></div>
+        <div class="init"><div class="init-title">Cierre mensual automatizado</div><div class="init-meta">Cierre día 2 del mes · narrativa automática · cero intervención manual</div></div>
+        <div class="init"><div class="init-title">Gobernanza del dato financiero</div><div class="init-meta">Data dictionary · calidad &gt;95% · lineage ERP-BI</div></div>
+        <div class="init"><div class="init-title">Inteligencia competitiva automatizada</div><div class="init-meta">Monitoreo de competencia y tendencias de mercado LATAM</div></div>
+        <div class="init"><div class="init-title">Centro de Excelencia IA (CoE A&amp;F)</div><div class="init-meta">Equipo híbrido · gobierno de IA · replicar modelo a otras áreas</div></div>
+        <div class="init"><div class="init-title">Planificación expansión asistida por IA</div><div class="init-meta">Scoring nuevas tiendas · modelo de viabilidad automatizado</div></div>
+      </div>
+      <div class="kpi-box kpi-green"><strong>KPI clave fase 3:</strong> Cierre en día 2 · forecast &gt;85% precisión · EBITDA visible en tiempo real · A&amp;F como socio estratégico del CEO/CMO/CLO · ROI acumulado &gt;300% inversión IA.</div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       S8 — BARRERAS
+  ══════════════════════════════════════════ -->
+  <section class="section" id="s7" aria-label="Barreras e implementación">
+    <div class="sec-header">
+      <div class="sec-tag">Sección 8</div>
+      <div class="sec-title">Barreras a la implementación y mitigantes</div>
+      <div class="sec-desc">Identificación de las barreras reales por dimensión con acciones de mitigación concretas. Las barreras culturales y de datos son las dos más críticas para este caso.</div>
+    </div>
+
+    <div class="barrier">
+      <div class="barrier-hd">
+        <div class="barrier-icon" style="background:var(--red-bg);">🧠</div>
+        <div class="barrier-title">Cultura organizacional</div>
+        <span class="badge b-red">Barrera crítica</span>
+      </div>
+      <div class="barrier-body">La empresa está orientada a ventas y personas. El backoffice es prioridad 3 estructuralmente. Existen áreas detractoras activas que resisten cambios que afecten su zona de confort, con temor explícito a sustitución laboral. La cultura de "atención por excepción" es contraria a la estandarización que requiere la IA.</div>
+      <div class="mitigant"><strong>Mitigante:</strong> Comunicación desde CEO/CFO enmarcando la IA como amplificador de capacidades, no sustituto. Involucrar a detractores como co-creadores de soluciones. Mostrar quick wins concretos que liberen tiempo para tareas de mayor valor. Nombrar un "campeón de IA" en el equipo A&amp;F.</div>
+    </div>
+
+    <div class="barrier">
+      <div class="barrier-hd">
+        <div class="barrier-icon" style="background:var(--amber-bg);">👥</div>
+        <div class="barrier-title">Talento humano</div>
+        <span class="badge b-amber">Barrera alta</span>
+      </div>
+      <div class="barrier-body">El equipo A&amp;F tiene baja formación profesional y alta carga operativa manual. No hay perfiles de analítica, automatización o IA. El tiempo que consume la operativa impide dedicar horas al aprendizaje. El riesgo es implementar herramientas que nadie use por falta de capacidad de adopción.</div>
+      <div class="mitigant"><strong>Mitigante:</strong> Priorizar herramientas no-code (Copilot, Power Automate) con curva de aprendizaje baja. Plan de formación en horario laboral. Reducir primero la carga operativa mediante quick wins para liberar tiempo de aprendizaje. Contratar 1 perfil híbrido (analista de datos / automatización).</div>
+    </div>
+
+    <div class="barrier">
+      <div class="barrier-hd">
+        <div class="barrier-icon" style="background:var(--red-bg);">🗄️</div>
+        <div class="barrier-title">Datos</div>
+        <span class="badge b-red">Barrera crítica</span>
+      </div>
+      <div class="barrier-body">Solo el 20% de procesos está documentado. SAP B1 al 40% de uso. Datos dispersos entre Excel, ERP y herramientas cloud sin integración real. Los BI son ilustrativos, no analíticos. Sin datos estructurados y de calidad, la IA no tiene insumos para operar — y peor, amplifica errores existentes.</div>
+      <div class="mitigant"><strong>Mitigante:</strong> Antes de implementar IA avanzada, ejecutar sprint de documentación de procesos (usar IA generativa para acelerar esto). Auditoría de calidad de datos SAP B1. Definir un "minimum data standard" por proceso. Construir el gemelo digital básico: SAP → Power BI con datos confiables como fundamento.</div>
+    </div>
+
+    <div class="barrier">
+      <div class="barrier-hd">
+        <div class="barrier-icon" style="background:var(--blue-bg);">💻</div>
+        <div class="barrier-title">Tecnología</div>
+        <span class="badge b-blue">Barrera moderada</span>
+      </div>
+      <div class="barrier-body">El stack tecnológico es sólido (SAP B1, POS, CRM, cloud) pero el nivel de uso es bajo (40%). Existen integraciones posibles vía API que no han sido activadas. El riesgo es añadir nuevas herramientas de IA sobre una base de herramientas existentes subutilizadas, creando mayor dispersión tecnológica.</div>
+      <div class="mitigant"><strong>Mitigante:</strong> Política "IA sobre lo que ya existe primero": activar Copilot en SAP B1, Power BI y Microsoft 365 antes de evaluar nuevas plataformas. Mapeo de APIs disponibles en ERP y CRM. Establecer arquitectura de integración mínima viable antes de nuevas compras.</div>
+    </div>
+
+    <div class="barrier">
+      <div class="barrier-hd">
+        <div class="barrier-icon" style="background:var(--amber-bg);">🔭</div>
+        <div class="barrier-title">Visión de los líderes</div>
+        <span class="badge b-amber">Barrera alta</span>
+      </div>
+      <div class="barrier-body">La visión del CEO y CFO es clara y favorable a la automatización. Sin embargo, la estructura organizacional — donde A&amp;F es prioridad 3 — genera una brecha entre visión estratégica y recursos asignados. Sin patrocinio activo del C-level traducido en presupuesto, tiempo y visibilidad, el roadmap de IA queda como proyecto de nicho sin tracción real.</div>
+      <div class="mitigant"><strong>Mitigante:</strong> El CFO debe patrocinar activamente y comunicar internamente el proyecto de IA en A&amp;F. Establecer comité de seguimiento mensual CEO-CFO con KPIs visibles. Vincular los avances de IA a los objetivos estratégicos de expansión. Hacer visible el ROI desde la Fase 1 para construir credibilidad interna.</div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  Dossier Estratégico IA · Administración &amp; Finanzas · PYME Retail LATAM · 2025–2026<br>
+  Ejercicio Práctico Módulo 1 · Master en IA Aplicada y Optimización de Procesos
+</footer>
+
+<script>
+/* ── NAV ── */
+const sections = document.querySelectorAll('.section');
+const navBtns  = document.querySelectorAll('.nav-btn');
+function show(i) {
+  sections.forEach((s,j) => s.classList.toggle('active', i===j));
+  navBtns.forEach((b,j)  => b.classList.toggle('active', i===j));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ── ACCORDION ── */
+function toggleVC(head) {
+  const body  = head.nextElementSibling;
+  const arrow = head.querySelector('.vc-arrow');
+  const open  = body.classList.toggle('open');
+  if (arrow) arrow.classList.toggle('open', open);
+}
+
+/* ── MATRIX ── */
+const projects = [
+  { name: 'Documentación procesos IA',   impact:4, viability:5, data:5, speed:5 },
+  { name: 'Conciliación bancaria',        impact:5, viability:5, data:4, speed:5 },
+  { name: 'OCR clasificación facturas',   impact:4, viability:5, data:4, speed:5 },
+  { name: 'Reportería EEFFs automática',  impact:5, viability:4, data:3, speed:4 },
+  { name: 'Dashboard financiero RT',      impact:5, viability:4, data:3, speed:4 },
+  { name: 'Repositorio contratos IA',     impact:3, viability:4, data:4, speed:3 },
+  { name: 'Agente cash flow',             impact:5, viability:3, data:3, speed:3 },
+  { name: 'Control presupuestario',       impact:4, viability:3, data:3, speed:3 },
+  { name: 'Agente CxC / CxP',            impact:4, viability:3, data:3, speed:3 },
+  { name: 'FP&A predictiva',             impact:5, viability:2, data:2, speed:2 },
+];
+const C = { impact:'#e24b4a', viability:'#185fa5', data:'#639922', speed:'#ba7517' };
+
+(function buildMatrix(){
+  const list = document.getElementById('matrix-list');
+  if (!list) return;
+  projects
+    .map(p => ({ ...p, total: ((p.impact+p.viability+p.data+p.speed)/4).toFixed(1) }))
+    .sort((a,b) => b.total - a.total)
+    .forEach(p => {
+      const row = document.createElement('div');
+      row.className = 'matrix-row';
+      row.innerHTML = `
+        <div class="matrix-name">${p.name}</div>
+        <div class="bar-group">
+          <div class="bar-row"><span class="bar-lbl">Impacto</span><div class="bar-track"><div class="bar-fill" style="width:${p.impact/5*100}%;background:${C.impact};"></div></div></div>
+          <div class="bar-row"><span class="bar-lbl">Viabilidad</span><div class="bar-track"><div class="bar-fill" style="width:${p.viability/5*100}%;background:${C.viability};"></div></div></div>
+          <div class="bar-row"><span class="bar-lbl">Calidad datos</span><div class="bar-track"><div class="bar-fill" style="width:${p.data/5*100}%;background:${C.data};"></div></div></div>
+          <div class="bar-row"><span class="bar-lbl">Vel. de valor</span><div class="bar-track"><div class="bar-fill" style="width:${p.speed/5*100}%;background:${C.speed};"></div></div></div>
+        </div>
+        <div class="score-num">${p.total}</div>`;
+      list.appendChild(row);
+    });
+})();
+</script>
+</body>
+</html>
